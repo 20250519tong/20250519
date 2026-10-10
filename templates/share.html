@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}{{ note['title'] }} · 分享 · 个人笔记{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/note.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/share.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="container share-page">
+  <article class="paper-sheet note-sheet">
+    <h1 class="note-sheet__title">{{ note['title'] }}</h1>
+
+    <div class="note-sheet__meta">
+      <span class="share-sheet__author">@{{ author['username'] }}</span>
+      <span aria-hidden="true">·</span>
+      <time class="note-sheet__time" datetime="{{ note['updated_at'] }}">
+        {{ note['updated_at']|localtime('%Y-%m-%d %H:%M') }}
+      </time>
+      {% if tags %}
+        <span class="note-sheet__tags">
+          <span class="note-sheet__tags-label">标签：</span>
+          {% for tag in tags %}<span class="chip">{{ tag }}</span>{% endfor %}
+        </span>
+      {% endif %}
+    </div>
+
+    <hr class="note-sheet__sep">
+
+    <div class="prose">{{ rendered|safe }}</div>
+  </article>
+
+  {# 操作行在 .paper-sheet 之外 #}
+  <div class="note-actions share-actions" data-note-id="{{ note['id'] }}">
+    <button class="btn btn--collect" type="button"
+            data-collect data-note-id="{{ note['id'] }}"
+            data-collected="{{ 'true' if is_collected else 'false' }}"
+            aria-pressed="{{ 'true' if is_collected else 'false' }}"
+            aria-label="收藏这篇笔记">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20.5 4.7 13.2a4.6 4.6 0 0 1 6.5-6.5l.8.8.8-.8a4.6 4.6 0 0 1 6.5 6.5Z"/>
+      </svg>
+      <span class="btn__label" data-collect-label>{{ '已收藏' if is_collected else '收藏' }}</span>
+    </button>
+
+    <button class="btn btn--ghost" type="button" data-copy-link>复制链接</button>
+
+    {% if is_author %}
+      <button class="btn btn--danger" type="button"
+              data-share-close-direct data-note-id="{{ note['id'] }}">关闭分享</button>
+    {% endif %}
+  </div>
+
+  <section class="comments" data-note-id="{{ note['id'] }}" aria-labelledby="comments-title">
+    <h2 class="comments__title" id="comments-title">
+      评论（<span data-comment-count>{{ comments|length }}</span>）
+    </h2>
+
+    <ul class="comment-list" data-comment-list>
+      {% for comment in comments %}
+        <li>
+          <article class="comment" data-comment-id="{{ comment.id }}">
+            <header class="comment__head">
+              {% if comment.avatar_url %}
+                <span class="avatar avatar--sm">
+                  <img src="{{ comment.avatar_url }}" alt="{{ comment.username }} 的头像">
+                </span>
+              {% else %}
+                <span class="avatar avatar--sm avatar--initial"
+                      data-hue="{{ comment.avatar_meta.hue }}"
+                      aria-hidden="true">{{ comment.avatar_meta.initial }}</span>
+              {% endif %}
+              <span class="comment__author">@{{ comment.username }}</span>
+              <time class="comment__time" datetime="{{ comment.created_at }}">
+                {{ comment.created_at|localtime }}
+              </time>
+              {% if comment.can_delete %}
+                <button class="btn btn--ghost comment__delete" type="button"
+                        data-comment-delete data-comment-id="{{ comment.id }}"
+                        aria-label="删除评论">删除</button>
+              {% endif %}
+            </header>
+            {# 评论为纯文本：由 Jinja2 autoescape 输出，前端一律用 textContent 写入 #}
+            <p class="comment__body">{{ comment.content }}</p>
+          </article>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <p class="comments__empty" data-comment-empty {% if comments %}hidden{% endif %}>
+      还没有人评论，来说点什么
+    </p>
+
+    <form class="comment-form" data-comment-form novalidate>
+      <label class="sr-only" for="comment-input">评论内容</label>
+      <textarea class="input comment-form__input" id="comment-input" name="content"
+                maxlength="500" placeholder="写下你的评论…"
+                aria-describedby="comment-count"></textarea>
+      <div class="comment-form__foot">
+        <span class="comment-form__count" id="comment-count" data-comment-count-label>0/500</span>
+        <button class="btn btn--primary" type="submit">
+          <span class="btn__label">发表</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <div id="share-dialog-root"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/share.js') }}"></script>
+<script src="{{ url_for('static', filename='js/collect.js') }}"></script>
+<script src="{{ url_for('static', filename='js/comments.js') }}"></script>
+{% endblock %}

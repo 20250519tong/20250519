@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}关于 · 个人笔记{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/about.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container about-page">
+  <h1 class="about-page__title">关于个人笔记</h1>
+
+  <section class="about-section" aria-labelledby="about-intro">
+    <h2 class="about-section__title" id="about-intro">项目简介</h2>
+    <p class="about-section__text">
+      个人笔记是一款用于记录生活与想法的在线笔记应用，支持 Markdown 写作、标签整理、链接分享与评论。
+      它把记录这件事做得足够安静：打开即可写下第一行字，之后再用标签、搜索与回收站把内容整理清楚。
+    </p>
+  </section>
+
+  <section class="about-section" aria-labelledby="about-features">
+    <h2 class="about-section__title" id="about-features">功能清单</h2>
+    <ul class="about-features">
+      <li>主页</li>
+      <li>注册</li>
+      <li>登录</li>
+      <li>个人主页</li>
+      <li>笔记管理</li>
+      <li>分享</li>
+      <li>评论</li>
+      <li>收藏</li>
+      <li>关于</li>
+      <li>Markdown 渲染</li>
+    </ul>
+  </section>
+
+  <section class="about-section" aria-labelledby="about-stack">
+    <h2 class="about-section__title" id="about-stack">技术栈</h2>
+    <dl class="about-stack">
+      <div class="about-stack__row">
+        <dt>前端</dt>
+        <dd>HTML + 原生 JS + CSS</dd>
+      </div>
+      <div class="about-stack__row">
+        <dt>后端</dt>
+        <dd>Python + Flask</dd>
+      </div>
+      <div class="about-stack__row">
+        <dt>数据库</dt>
+        <dd>SQLite</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="about-section" aria-labelledby="about-errors">
+    <h2 class="about-section__title" id="about-errors">接口错误码规范</h2>
+    <p class="about-section__text">
+      所有接口统一返回 <code>{ "code", "message" }</code> 结构，页面展示 <code>message</code> 对应的中文提示。
+      以下是几个代表性的错误码：
+    </p>
+    <div class="about-codes">
+      <table class="about-codes__table">
+        <thead>
+          <tr>
+            <th scope="col">code</th>
+            <th scope="col">中文提示</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>INVALID_PARAMS</code></td><td>请求参数不正确</td></tr>
+          <tr><td><code>UNAUTHORIZED</code></td><td>请先登录</td></tr>
+          <tr><td><code>FORBIDDEN</code></td><td>无权操作该笔记</td></tr>
+          <tr><td><code>NOTE_NOT_FOUND</code></td><td>笔记不存在或已被删除</td></tr>
+          <tr><td><code>EMAIL_EXISTS</code></td><td>该邮箱已被注册</td></tr>
+          <tr><td><code>SERVER_ERROR</code></td><td>服务器开小差了，请稍后重试</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="about-section about-links" aria-label="入口链接">
+    <a class="btn btn--primary" href="/">返回主页</a>
+    {% if current_user %}
+      <a class="btn btn--ghost" href="/profile">个人主页</a>
+    {% else %}
+      <a class="btn btn--ghost" href="/login">登录</a>
+      <a class="btn btn--ghost" href="/register">注册</a>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}写笔记 · 个人笔记{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/editor.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/note.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="container editor-page">
+  <form class="editor" id="note-form" data-status="draft" novalidate>
+    <h1 class="sr-only">写笔记</h1>
+    <div class="editor__head">
+      <div class="field">
+        <label class="sr-only" for="note-title">标题</label>
+        <input class="editor__title" id="note-title" name="title" type="text" maxlength="100"
+               placeholder="请输入标题" autocomplete="off" aria-describedby="err-title">
+        <p class="field__error" id="err-title" role="alert"></p>
+      </div>
+
+      <div class="editor__meta">
+        <div class="tag-input">
+          <span class="tag-input__label" id="tag-label">标签</span>
+          <ul class="tag-input__list" id="tag-list" aria-labelledby="tag-label"></ul>
+          <label class="sr-only" for="tag-input">添加标签</label>
+          <input class="tag-input__field" id="tag-input" type="text" maxlength="20"
+                 placeholder="+ 添加" autocomplete="off" aria-describedby="err-tags">
+          <p class="field__error" id="err-tags" role="alert"></p>
+        </div>
+
+        <div class="editor__actions">
+          <button class="btn btn--ghost" type="button" data-action="draft">
+            <span class="btn__label">存草稿</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button class="btn btn--primary" type="button" data-action="publish">
+            <span class="btn__label">发布</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="editor__switch" role="tablist" aria-label="编辑器视图">
+      <button class="editor__switch-tab is-active" type="button" role="tab" id="tab-source"
+              aria-controls="pane-source" aria-selected="true">编辑</button>
+      <button class="editor__switch-tab" type="button" role="tab" id="tab-preview"
+              aria-controls="pane-preview" aria-selected="false">预览</button>
+    </div>
+
+    {# 768–1023px 下双栏保留但预览可折叠（设计文档 8.3） #}
+    <button class="editor__collapse" type="button" data-preview-toggle
+            aria-expanded="true" aria-controls="pane-preview">
+      <span data-preview-toggle-label>收起预览</span>
+    </button>
+
+    <div class="editor__panes">
+      <div class="editor__pane" id="pane-source">
+        <h2 class="editor__pane-title" id="hint-source">Markdown 原文</h2>
+        <div class="paper-sheet editor__sheet">
+          <label class="sr-only" for="note-content">正文</label>
+          <textarea class="editor__textarea" id="note-content" name="content"
+                    placeholder="开始写点什么…支持 Markdown"></textarea>
+        </div>
+      </div>
+
+      <div class="editor__pane" id="pane-preview">
+        <h2 class="editor__pane-title" id="hint-preview">预览</h2>
+        <div class="paper-sheet editor__preview prose" id="note-preview"
+             role="region" aria-live="polite" aria-label="Markdown 预览"></div>
+      </div>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/note-editor.js') }}"></script>
+{% endblock %}

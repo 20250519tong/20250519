@@ -1,0 +1,70 @@
+{# 个人主页 · 个人信息 tab #}
+
+<section class="profile-section" aria-labelledby="sec-username">
+  <h2 class="profile-section__title" id="sec-username">修改用户名</h2>
+  <form class="profile-form" id="username-form" novalidate>
+    <div class="field">
+      <label class="field__label" for="username">用户名</label>
+      <input class="input" id="username" name="username" type="text" value="{{ user['username'] }}"
+             autocomplete="username" aria-describedby="err-username" required>
+      <p class="field__error" id="err-username" role="alert"></p>
+    </div>
+    <button class="btn btn--primary" type="submit">
+      <span class="btn__label">保存用户名</span>
+      <span class="spinner" aria-hidden="true"></span>
+    </button>
+  </form>
+</section>
+
+<section class="profile-section" aria-labelledby="sec-password">
+  <h2 class="profile-section__title" id="sec-password">修改密码</h2>
+  <form class="profile-form" id="password-form" novalidate>
+    <div class="field">
+      <label class="field__label" for="password">新密码</label>
+      <input class="input" id="password" name="password" type="password" autocomplete="new-password"
+             placeholder="8-64 位，需含字母和数字" aria-describedby="err-password" required>
+      <p class="field__error" id="err-password" role="alert"></p>
+    </div>
+    <div class="field">
+      <label class="field__label" for="password_confirm">确认新密码</label>
+      <input class="input" id="password_confirm" name="password_confirm" type="password" autocomplete="new-password"
+             placeholder="再次输入新密码" aria-describedby="err-password_confirm" required>
+      <p class="field__error" id="err-password_confirm" role="alert"></p>
+    </div>
+    <button class="btn btn--primary" type="submit">
+      <span class="btn__label">保存密码</span>
+      <span class="spinner" aria-hidden="true"></span>
+    </button>
+  </form>
+</section>
+
+<section class="profile-section" aria-labelledby="sec-avatar">
+  <h2 class="profile-section__title" id="sec-avatar">头像</h2>
+  <div class="avatar-manager">
+    {% if avatar_url %}
+      <span class="avatar avatar--lg" data-avatar-preview>
+        <img src="{{ avatar_url }}" alt="{{ user['username'] }} 的头像">
+      </span>
+    {% else %}
+      <span class="avatar avatar--lg avatar--initial" data-avatar-preview data-hue="{{ avatar_meta.hue }}" aria-hidden="true">{{ avatar_meta.initial }}</span>
+    {% endif %}
+
+    <div class="avatar-manager__body">
+      <div class="field">
+        <label class="field__label" for="avatar">选择图片</label>
+        <input class="input input--file" id="avatar" name="avatar" type="file"
+               accept="image/jpeg,image/png,image/webp" aria-describedby="err-avatar">
+        <p class="field__error" id="err-avatar" role="alert"></p>
+      </div>
+      <div class="avatar-manager__actions">
+        <button class="btn btn--primary" type="button" id="avatar-upload">
+          <span class="btn__label">上传头像</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+        {% if avatar_url %}
+          <button class="btn btn--ghost" type="button" id="avatar-remove">移除头像</button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

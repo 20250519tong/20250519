@@ -1,0 +1,27 @@
+# 运行时数据库（含 SQLite 瞬时附属文件：-journal/-wal/-shm）
+notes.db*
+
+# 运行时上传的头像
+static/uploads/
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.pyc
+.venv/
+
+# 密钥与本地配置：绝不入库
+.env
+.env.*
+*.key
+instance/
+
+# 验证 / 工具产物
+.playwright-cli/
+_shots/
+
+# 参考素材与截图：仅设计参考，不入库
+# （应用实际引用的图片留在 static/img/，不在此列）
+图片素材/
+项目截图/
+/个人笔记主页.jpg
+/个人笔记-笔记背景.jpg

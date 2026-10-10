@@ -1,0 +1,42 @@
+{# 个人主页 · 回收站 tab：恢复与彻底删除（均为接口调用，不走整页表单）#}
+
+<section class="profile-section notes-list" aria-labelledby="sec-trash">
+  <h2 class="profile-section__title" id="sec-trash">回收站</h2>
+
+  {% if notes %}
+    <p class="notes-list__hint">回收站中的笔记不会出现在「我的笔记」与分享链接中，可随时恢复。</p>
+    <ul class="note-cards">
+      {% for item in notes %}
+        <li>
+          <article class="note-card" data-note-id="{{ item.note['id'] }}">
+            <div class="note-card__head">
+              <h3 class="note-card__title">{{ item.note['title'] }}</h3>
+              <time class="note-card__time" datetime="{{ item.note['deleted_at'] }}">
+                删除于 {{ item.note['deleted_at']|localtime }}
+              </time>
+            </div>
+            <div class="note-card__foot">
+              <div class="note-card__tags">
+                {% for tag in item.tags %}<span class="chip">{{ tag }}</span>{% endfor %}
+              </div>
+              <div class="note-card__actions">
+                <button class="btn btn--ghost" type="button"
+                        data-action="restore" data-note-id="{{ item.note['id'] }}">恢复</button>
+                <button class="btn btn--danger" type="button"
+                        data-action="force" data-note-id="{{ item.note['id'] }}">彻底删除</button>
+              </div>
+            </div>
+          </article>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <h3>回收站是空的</h3>
+      <p>删除的笔记会先移入这里，可以随时恢复或彻底删除。</p>
+      <a class="btn btn--ghost" href="/profile/notes">回到我的笔记</a>
+    </div>
+  {% endif %}
+</section>
+
+<script src="{{ url_for('static', filename='js/notes-list.js') }}"></script>

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}{{ note['title'] }} · 个人笔记{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/note.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="container note-detail">
+  <article class="paper-sheet note-sheet">
+    <h1 class="note-sheet__title">{{ note['title'] }}</h1>
+
+    <div class="note-sheet__meta">
+      <span class="badge badge--{{ note['status'] }}">{{ '草稿' if note['status'] == 'draft' else '已发布' }}</span>
+      {% if tags %}
+        <span class="note-sheet__tags">
+          <span class="note-sheet__tags-label">标签：</span>
+          {% for tag in tags %}<span class="chip">{{ tag }}</span>{% endfor %}
+        </span>
+      {% endif %}
+      <span class="note-sheet__time">
+        创建 {{ note['created_at']|localtime('%Y-%m-%d %H:%M') }}
+        · 更新 {{ note['updated_at']|localtime('%Y-%m-%d %H:%M') }}
+      </span>
+    </div>
+
+    <hr class="note-sheet__sep">
+
+    <div class="prose">{{ rendered|safe }}</div>
+  </article>
+
+  <div class="note-actions">
+    <a class="btn btn--ghost" href="/notes/{{ note['id'] }}/edit">编辑</a>
+    {% if note['status'] == 'published' %}
+      {# 草稿不显示分享入口（NOTE_NOT_PUBLISHED） #}
+      <button class="btn btn--ghost" type="button"
+              data-share-dialog data-note-id="{{ note['id'] }}">分享</button>
+    {% endif %}
+    <button class="btn btn--collect" type="button"
+            data-collect data-note-id="{{ note['id'] }}"
+            data-collected="{{ 'true' if is_collected else 'false' }}"
+            aria-pressed="{{ 'true' if is_collected else 'false' }}"
+            aria-label="收藏这篇笔记">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20.5 4.7 13.2a4.6 4.6 0 0 1 6.5-6.5l.8.8.8-.8a4.6 4.6 0 0 1 6.5 6.5Z"/>
+      </svg>
+      <span class="btn__label" data-collect-label>{{ '已收藏' if is_collected else '收藏' }}</span>
+    </button>
+    <button class="btn btn--danger" type="button" id="note-delete"
+            data-action="delete" data-note-id="{{ note['id'] }}">删除</button>
+  </div>
+
+  {# 分享弹窗挂载点（share.js 生成弹窗后挂到这里，缺席时回退到 body） #}
+  <div id="share-dialog-root"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/notes-list.js') }}"></script>
+<script src="{{ url_for('static', filename='js/share.js') }}"></script>
+<script src="{{ url_for('static', filename='js/collect.js') }}"></script>
+{% endblock %}

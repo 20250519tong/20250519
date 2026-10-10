@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}该分享需要密码 · 个人笔记{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/share.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="container share-unlock">
+  <div class="card share-unlock__card">
+    <h1 class="share-unlock__title">该分享需要密码</h1>
+    <p class="share-unlock__hint">请输入访问密码以查看这篇笔记。</p>
+
+    <form class="share-unlock__form" id="unlock-form" data-token="{{ token }}" novalidate>
+      <label class="field__label" for="unlock-password">访问密码</label>
+      <input class="input" id="unlock-password" name="password" type="password"
+             autocomplete="current-password" aria-describedby="unlock-error">
+      <p class="field__error" id="unlock-error" role="alert"></p>
+
+      <button class="btn btn--primary" type="submit">
+        <span class="btn__label">解锁</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <p class="share-unlock__back"><a href="/">返回主页</a></p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/share.js') }}"></script>
+{% endblock %}

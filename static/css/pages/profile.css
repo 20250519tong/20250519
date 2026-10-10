@@ -1,0 +1,219 @@
+/* ==========================================================================
+   pages/profile.css —— 个人主页（左信息卡 + 右侧 tab）
+   ========================================================================== */
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-6);
+  align-items: start;
+  padding-block: var(--space-8);
+}
+
+/* ---------- 左侧信息卡 ---------- */
+.profile-info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.profile-info-card__name {
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  color: var(--color-text);
+}
+
+.profile-info-card__email {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  word-break: break-all;
+}
+
+.profile-info-card__meta {
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+}
+
+.profile-info-card__sep {
+  width: 100%;
+  margin-block: var(--space-4);
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.profile-stats__item { text-align: center; }
+.profile-stats__item dt { color: var(--color-text-muted); font-size: var(--fs-xs); }
+.profile-stats__item dd {
+  margin-top: var(--space-1);
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  color: var(--color-text);
+}
+
+/* ---------- 头像尺寸变体 ---------- */
+.avatar--lg {
+  width: 96px;
+  height: 96px;
+  font-size: var(--fs-h1);
+}
+
+/* 首字占位 6 色：hue = sum(用户名码位) % 6，配白字 */
+.avatar--initial[data-hue="0"] { background: var(--color-primary); }
+.avatar--initial[data-hue="1"] { background: var(--color-accent); }
+.avatar--initial[data-hue="2"] { background: var(--color-success); }
+.avatar--initial[data-hue="3"] { background: var(--color-danger); }
+.avatar--initial[data-hue="4"] { background: var(--color-info); }
+.avatar--initial[data-hue="5"] { background: #8E7CC3; }
+.avatar--initial { color: #fff; }
+
+/* ---------- tab 导航 ---------- */
+.profile-tabs {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-tabs__list {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.profile-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  color: var(--color-text-muted);
+  transition: background-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+.profile-tab:hover { background: var(--color-primary-soft); color: var(--color-text); }
+.profile-tab:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+.profile-tab:active { background: var(--color-primary-soft); }
+.profile-tab.is-active {
+  background: var(--color-primary-soft);
+  /* 对比度：小字需 ≥4.5:1，用 --color-text（9.7:1）而非 --color-primary（2.5:1） */
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* ---------- 右侧内容区 ---------- */
+.profile-panel { margin-top: var(--space-6); }
+
+.profile-section + .profile-section {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+.profile-section__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-h2);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 420px;
+}
+
+/* ---------- 头像管理区 ---------- */
+.avatar-manager {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.avatar-manager__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 220px;
+}
+
+.avatar-manager__actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.input--file { padding: var(--space-2); }
+
+/* ==========================================================================
+   Phase 3 追加：我的笔记 / 回收站列表页
+   ========================================================================== */
+
+.notes-filter {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+
+.notes-filter__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 260px;
+  max-width: 420px;
+}
+
+.tag-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.tag-filter__label {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.notes-list__hint {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.note-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (max-width: 767px) {
+  .notes-filter { flex-direction: column; align-items: stretch; }
+  .notes-filter__search { max-width: none; min-width: 0; }
+  /* 卡片操作按钮换行显示，按钮内文字不截断 */
+  .note-card { padding: var(--space-4); }
+  .note-card__actions { width: 100%; margin-left: 0; }
+  .note-card__actions .btn { flex: 1 1 auto; white-space: nowrap; }
+}
+/* ---------- 响应式：<1024px 单列，信息卡在上 ---------- */
+@media (max-width: 1023px) {
+  .profile-layout { grid-template-columns: 1fr; }
+  .profile-info-card { align-items: center; }
+}
+
+@media (max-width: 767px) {
+  .profile-layout { padding-block: var(--space-6); }
+  .avatar-manager { flex-direction: column; align-items: flex-start; }
+  .avatar-manager__body { min-width: 0; width: 100%; }
+  .profile-form { max-width: none; }
+}

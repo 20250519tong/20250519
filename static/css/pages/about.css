@@ -1,0 +1,112 @@
+/* ==========================================================================
+   pages/about.css —— 关于页（纯静态内容页）
+   内容最大宽 720px 居中；功能清单两列；错误码表格窄屏横向滚动。
+   ========================================================================== */
+
+.about-page {
+  max-width: 720px;
+  padding-block: var(--space-12);
+}
+
+.about-page__title { font-size: var(--fs-h1); }
+
+.about-section { margin-top: var(--space-12); }
+
+.about-section__title {
+  font-size: var(--fs-h2);
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+.about-section__text {
+  color: var(--color-text-muted);
+  line-height: 1.9;
+}
+.about-section__text code {
+  padding: 4px var(--space-1);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: .9em;
+  color: var(--color-text);
+}
+
+/* ---------- 功能清单：两列 ---------- */
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3) var(--space-8);
+}
+.about-features li {
+  position: relative;
+  padding-left: var(--space-6);
+  color: var(--color-text);
+}
+.about-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .65em;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+/* ---------- 技术栈 ---------- */
+.about-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.about-stack__row { display: flex; gap: var(--space-4); }
+.about-stack__row dt {
+  flex: none;
+  width: 72px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+.about-stack__row dd { color: var(--color-text); }
+
+/* ---------- 错误码表格 ---------- */
+.about-codes {
+  margin-top: var(--space-4);
+  overflow-x: auto;          /* 窄屏横向滚动，不撑破页面 */
+}
+.about-codes__table {
+  width: 100%;
+  min-width: 360px;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.about-codes__table th,
+.about-codes__table td {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+.about-codes__table thead th {
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  font-weight: 600;
+}
+.about-codes__table code {
+  font-family: var(--font-mono);
+  font-size: .92em;
+  color: var(--color-primary-strong);
+}
+
+/* ---------- 入口链接 ---------- */
+.about-links {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 767px) {
+  .about-page { padding-block: var(--space-8); }
+  .about-features { grid-template-columns: 1fr; }
+  .about-stack__row { flex-direction: column; gap: var(--space-1); }
+  .about-stack__row dt { width: auto; }
+  .about-links { flex-direction: column; align-items: stretch; }
+  .about-links .btn { width: 100%; }
+}

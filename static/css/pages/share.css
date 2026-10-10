@@ -1,0 +1,155 @@
+/* ==========================================================================
+   pages/share.css —— 分享页、分享解锁页、分享弹窗与评论组件
+   `.paper-sheet` / `.prose` 复用 components.css 与 note.css，此处不重复定义。
+   `[hidden]` 兜底：避免带 display 的元素忽略 hidden 属性而始终可见。
+   ========================================================================== */
+
+[hidden] { display: none !important; }
+
+/* ---------- 分享页 ---------- */
+.share-page { padding-block: var(--space-8); }
+
+.share-sheet__author { color: var(--color-text); }
+
+.share-actions { justify-content: center; }
+
+/* ---------- 分享弹窗 ---------- */
+.share-dialog { width: min(480px, 100%); }
+.share-dialog__field,
+.share-dialog__result { margin-top: var(--space-4); }
+
+.share-dialog__link {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  border-color: var(--color-border);
+  user-select: all;
+}
+.share-dialog__actions { flex-wrap: wrap; }
+
+/* ---------- 解锁页 ---------- */
+.share-unlock {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-16);
+}
+
+.share-unlock__card { width: min(420px, 100%); }
+
+.share-unlock__title {
+  font-family: var(--font-serif);
+  /* 对比度：--color-primary 在白色卡片上仅 2.9:1，改用更深的主色（5.0:1） */
+  color: var(--color-primary-strong);
+  margin-bottom: var(--space-3);
+}
+
+.share-unlock__hint {
+  margin-bottom: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.share-unlock__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.share-unlock__form .btn { margin-top: var(--space-3); }
+
+.share-unlock__back { margin-top: var(--space-6); font-size: var(--fs-sm); }
+.share-unlock__back a { color: var(--color-primary-strong); text-decoration: underline; }
+
+/* ---------- 评论 ---------- */
+.comments {
+  max-width: 780px;
+  margin: var(--space-8) auto 0;
+}
+
+.comments__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  margin-bottom: var(--space-4);
+}
+
+.comment-list { display: flex; flex-direction: column; }
+
+.comment { padding-block: var(--space-4); }
+.comment-list > li + li .comment { border-top: 1px solid var(--color-border); }
+
+.comment__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.comment__author { font-size: var(--fs-sm); font-weight: 600; }
+.comment__time { color: var(--color-text-muted); font-size: var(--fs-xs); }
+
+.comment__delete {
+  margin-left: auto;
+  min-height: 32px;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-xs);
+}
+
+.comment__body {
+  margin-top: var(--space-2);
+  color: var(--color-text);
+  /* 评论为纯文本，保留换行与连续空白但不解析 HTML */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comments__empty {
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* 评论头像：32px 圆形；无头像时按用户名哈希取 6 色（与 profile.css 同一取色规则） */
+.avatar--sm { width: 32px; height: 32px; font-size: var(--fs-sm); }
+.avatar--initial[data-hue="0"] { background: var(--color-primary); }
+.avatar--initial[data-hue="1"] { background: var(--color-accent); }
+.avatar--initial[data-hue="2"] { background: var(--color-success); }
+.avatar--initial[data-hue="3"] { background: var(--color-danger); }
+.avatar--initial[data-hue="4"] { background: var(--color-info); }
+.avatar--initial[data-hue="5"] { background: #8E7CC3; }
+
+/* ---------- 评论发表区 ---------- */
+.comment-form {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.comment-form__input {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.comment-form__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.comment-form__count { color: var(--color-text-muted); font-size: var(--fs-xs); }
+.comment-form__count.is-limit { color: var(--color-danger); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 767px) {
+  .share-page { padding-block: var(--space-6); }
+
+  .share-dialog { width: 100%; }
+  .share-dialog__actions { flex-direction: column-reverse; }
+  .share-dialog__actions .btn { width: 100%; }
+
+  .comment-form__foot { flex-direction: column; align-items: stretch; }
+  .comment-form__foot .btn { width: 100%; }
+
+  /* 触控目标 ≥44×44px（8.6） */
+  .comment__delete { min-height: 44px; }
+}

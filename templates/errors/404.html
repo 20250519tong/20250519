@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}页面不存在 · 个人笔记{% endblock %}
+
+{% block content %}
+<section class="container error-page">
+  <p class="error-page__code" aria-hidden="true">404</p>
+  <h1 class="error-page__title">页面不存在</h1>
+  <p class="error-page__desc">你访问的笔记或链接可能已被删除或关闭。</p>
+  <a class="btn btn--primary" href="/">返回主页</a>
+</section>
+{% endblock %}

@@ -1,0 +1,154 @@
+/* ==========================================================================
+   pages/home.css —— 首页（左右分栏 hero + 特性区）
+   设计依据：设计文档 8.2 线框、8.3 断点、8.4 视觉系统。
+   装饰元素仅使用令牌（无渐变）；#features 需 scroll-margin-top 让锚点跳转
+   后标题不被固定导航遮挡。
+   ========================================================================== */
+
+/* ---------- hero：左右分栏 56% / 44% ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 56% 44%;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: calc(100vh - var(--nav-h));
+  padding-block: var(--space-12);
+  position: relative;
+}
+
+.hero__copy { max-width: 560px; }
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-display);
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.hero__rule {
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin-top: var(--space-6);
+  background: var(--color-primary);
+}
+
+.hero__desc {
+  margin-top: var(--space-6);
+  max-width: 460px;
+  color: var(--color-text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-8);
+}
+
+.hero__media {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sheet);
+}
+.hero__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 特性区 ---------- */
+.features {
+  padding-block: var(--space-16);
+  /* 锚点跳转后标题不被固定导航遮挡（8.3） */
+  scroll-margin-top: var(--nav-h);
+}
+
+.features__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.feature__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+.feature__title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.feature__text {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- ≤1023px：照片退为淡背景，特性区两列 ---------- */
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-block: var(--space-12);
+  }
+
+  .hero__copy {
+    max-width: none;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 桌面端的实拍照片改为整块淡背景 */
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: .18;
+    z-index: 0;
+  }
+
+  .features__list { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- ≤767px：单列、窄标题、按钮竖排 ---------- */
+@media (max-width: 767px) {
+  .hero { padding-block: var(--space-8); }
+
+  .hero__title { font-size: 30px; }
+
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .btn { width: 100%; min-height: 44px; }
+
+  .features { padding-block: var(--space-12); }
+  .features__list { grid-template-columns: 1fr; gap: var(--space-8); }
+}
+
+/* ---------- 减弱动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  /* html 的 scroll-behavior 已在 base.css 降为 auto；此处不再引入位移/过渡 */
+  .hero__media { transition: none; }
+}

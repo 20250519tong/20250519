@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}登录 · 个人笔记{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="container auth-page">
+  <div class="card auth-card">
+    <h1 class="auth-card__title">登录</h1>
+    <p class="auth-card__subtitle">欢迎回来，继续你的记录。</p>
+
+    <form id="login-form" class="auth-form" novalidate>
+      <input type="hidden" name="next" value="{{ next or '' }}">
+
+      <div class="field">
+        <label class="field__label" for="email">邮箱</label>
+        <input class="input" id="email" name="email" type="email" autocomplete="email"
+               placeholder="you@example.com" aria-describedby="err-email" required>
+        <p class="field__error" id="err-email" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="password">密码</label>
+        <input class="input" id="password" name="password" type="password" autocomplete="current-password"
+               placeholder="请输入密码" aria-describedby="err-password" required>
+        <p class="field__error" id="err-password" role="alert"></p>
+      </div>
+
+      <button class="btn btn--primary auth-form__submit" type="submit">
+        <span class="btn__label">登录</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <p class="auth-card__alt">还没有账号？<a href="/register">去注册</a></p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

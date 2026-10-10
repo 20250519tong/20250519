@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user['username'] }} 的个人主页 · 个人笔记{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="container profile-layout">
+  {# 每页唯一 h1：取当前 tab 的标题；.sr-only 为绝对定位，不影响 grid 布局 #}
+  {% for title, href, key in tabs %}{% if key == active_tab %}<h1 class="sr-only">{{ title }}</h1>{% endif %}{% endfor %}
+
+  <aside class="card profile-info-card">
+    {% if avatar_url %}
+      <span class="avatar avatar--lg"><img src="{{ avatar_url }}" alt="{{ user['username'] }} 的头像"></span>
+    {% else %}
+      <span class="avatar avatar--lg avatar--initial" data-hue="{{ avatar_meta.hue }}" aria-hidden="true">{{ avatar_meta.initial }}</span>
+    {% endif %}
+
+    <p class="profile-info-card__name" data-username-display>@{{ user['username'] }}</p>
+    <p class="profile-info-card__email">{{ user['email'] }}</p>
+    <p class="profile-info-card__meta">注册于 {{ user['created_at'][:10] }}</p>
+
+    <hr class="profile-info-card__sep">
+
+    <dl class="profile-stats">
+      <div class="profile-stats__item"><dt>笔记</dt><dd>{{ stats.notes }}</dd></div>
+      <div class="profile-stats__item"><dt>收藏</dt><dd>{{ stats.collections }}</dd></div>
+      <div class="profile-stats__item"><dt>标签</dt><dd>{{ stats.tags }}</dd></div>
+    </dl>
+  </aside>
+
+  <div class="profile-main">
+    <nav class="profile-tabs" aria-label="个人主页分栏">
+      <ul class="profile-tabs__list">
+        {% for title, href, key in tabs %}
+          {% set is_active = (key == active_tab) %}
+          <li>
+            <a class="profile-tab{% if is_active %} is-active{% endif %}"
+               href="{{ href }}"
+               {% if is_active %}aria-current="page"{% endif %}>{{ title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="profile-panel">
+      {% include tab_template %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

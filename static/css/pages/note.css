@@ -1,0 +1,151 @@
+/* ==========================================================================
+   pages/note.css —— 笔记详情页与编辑页的正文渲染排版
+   `.prose` 供详情页正文与编辑器预览共用；`.paper-sheet` 只出现在正文容器上。
+   ========================================================================== */
+
+.note-detail { padding-block: var(--space-8); }
+
+.note-sheet {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.note-sheet__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  /* 对比度：标题位于羊皮纸上，--color-primary 偏浅（2.4:1），改用更深的主色
+     --color-primary-strong（≥3.9:1，大号文字按 3:1 判定） */
+  color: var(--color-primary-strong);
+  overflow-wrap: break-word;
+}
+
+.note-sheet__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+  /* 纸张容器内用更深的次要文字色，保证对比度 ≥4.5:1（见 components.css 注释） */
+  color: var(--paper-muted, var(--color-text-muted));
+  font-size: var(--fs-xs);
+}
+
+.note-sheet__tags {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.note-sheet__sep {
+  margin-block: var(--space-6);
+  border: 0;
+  border-top: 1px solid var(--border-sheet);
+}
+
+/* ---------- 操作按钮行 ---------- */
+.note-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-6);
+}
+
+/* ---------- Markdown 渲染排版 ---------- */
+.prose {
+  font-family: var(--font-serif);
+  font-size: var(--fs-prose);
+  line-height: 1.9;
+  color: var(--color-text);
+  overflow-wrap: break-word;
+}
+.prose > * + * { margin-top: var(--space-4); }
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+.prose h1 { font-size: var(--fs-h1); }
+.prose h2 { font-size: var(--fs-h2); }
+.prose h3 { font-size: 20px; }
+.prose h4 { font-size: var(--fs-body); }
+.prose h5,
+.prose h6 { font-size: var(--fs-sm); }
+
+.prose ul,
+.prose ol { padding-left: var(--space-6); }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: var(--space-1); }
+
+.prose blockquote {
+  padding-left: var(--space-4);
+  border-left: 4px solid var(--color-primary);
+  /* 纸张容器内用更深的次要文字色，保证对比度 ≥4.5:1 */
+  color: var(--paper-muted, var(--color-text-muted));
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.prose a {
+  /* 羊皮纸上的链接：--color-primary 仅 2.4:1 过浅，--color-primary-strong 在
+     最浅界面下也只有 3.9:1，故正文链接用 --color-text，并用主色下划线保留品牌识别 */
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-underline-offset: 2px;
+}
+.prose a:hover { color: var(--color-primary-strong-hover); }
+.prose a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: .92em;
+}
+.prose pre {
+  padding: var(--space-4);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+}
+.prose pre code { font-size: var(--fs-sm); }
+.prose :not(pre) > code {
+  padding: 4px var(--space-1);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-sm);
+}
+
+/* 宽表格自身横向滚动，避免撑破容器 */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.prose th,
+.prose td {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+.prose thead th { background: var(--color-primary-soft); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 767px) {
+  .note-detail { padding-block: var(--space-6); }
+  .note-actions { justify-content: stretch; }
+  .note-actions .btn { flex: 1 1 auto; white-space: nowrap; }
+}
